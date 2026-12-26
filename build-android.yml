@@ -1,0 +1,32 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  export-apk:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.8.0
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Create output directory
+        run: mkdir -p build
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Android APK
+        run: godot --headless --path . --export-debug "Android" build/TWISTED_METAL_RE_TWIZT.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TWISTED-METAL-RE-TWIZT-Android-APK
+          path: build/TWISTED_METAL_RE_TWIZT.apk
+          if-no-files-found: error
+          retention-days: 14
