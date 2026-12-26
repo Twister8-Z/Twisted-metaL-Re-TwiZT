@@ -9,7 +9,7 @@ jobs:
   export-apk:
     runs-on: ubuntu-latest
     container:
-      image: barichello/godot-ci:4.8.0
+      image: barichello/godot-ci:4.8
     steps:
       - name: Check out project
         uses: actions/checkout@v4
