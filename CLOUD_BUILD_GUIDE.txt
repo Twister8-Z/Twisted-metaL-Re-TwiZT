@@ -1,0 +1,22 @@
+TWISTED METAL: RE-TWIZT — CLOUD APK BUILD
+
+This project now includes a GitHub Actions workflow at:
+.github/workflows/build-android.yml
+
+IMPORTANT
+- This is a best-effort cloud build setup, not a prebuilt APK.
+- The project and workflow have not been tested in a real Godot Android export environment.
+- GitHub must successfully run the workflow before an APK exists.
+- The workflow uses a Godot CI container tagged 4.8.0 and expects Android export support and templates in that image. If that image/tag or its Android setup is unavailable, the run will fail and needs adjustment.
+- The project is an early prototype; successful export does not mean the game is polished or fully tested.
+
+HOW TO START THE BUILD FROM A PHONE
+1. Create/sign in to a GitHub account.
+2. Create a new repository named twisted-metal-re-twizt. Keep it private if you prefer.
+3. Upload the CONTENTS of this ZIP to the repository (not the ZIP file itself). Make sure the .github folder is included. On GitHub's upload page, hidden folders can be awkward to add; if the workflow file is missing, Actions will not appear.
+4. Open the repository's Actions tab.
+5. Choose “Build Android APK” and tap “Run workflow” (or wait for the first push build).
+6. Wait for the run to finish. A green check means the workflow completed; a red X means it failed and the log will show why.
+7. Open the successful run, scroll to Artifacts, and download “TWISTED-METAL-RE-TWIZT-Android-APK”. Extract the downloaded artifact ZIP to get the APK.
+
+If the build fails, send a screenshot or copy the first red error from the Actions log. Do not install an APK from an unknown third-party source.
